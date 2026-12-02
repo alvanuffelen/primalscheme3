@@ -152,6 +152,16 @@ def schemecreate(
     for msa_index, msa_obj in msa_dict.items():
         # Digest the MSA into FKmers and RKmers
         msa_obj.digest_rs(config, None)  # Default to one core
+
+        logger.info(
+            f"[blue]{msa_obj._chrom_name}[/blue]: digested to "
+            f"[green]{len(msa_obj.fkmers)}[/green] FKmers and "
+            f"[green]{len(msa_obj.rkmers)}[/green] RKmers"
+        )
+
+        msa_obj.fkmers = [k for k in msa_obj.fkmers if k.num_seqs() < 5]
+        msa_obj.rkmers = [k for k in msa_obj.rkmers if k.num_seqs() < 5]
+
         logger.info(
             f"[blue]{msa_obj._chrom_name}[/blue]: digested to "
             f"[green]{len(msa_obj.fkmers)}[/green] FKmers and "
